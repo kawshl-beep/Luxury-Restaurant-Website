@@ -1,0 +1,1329 @@
+/*==================================================
+                LA TAVOLA
+        Luxury Restaurant Website
+        CSS PART 1
+==================================================*/
+
+/*==============================
+        GOOGLE FONT
+==============================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+/*==============================
+        ROOT VARIABLES
+==============================*/
+
+:root{
+
+    --gold:#C8A96A;
+    --gold-light:#E6C98C;
+
+    --bg:#090909;
+    --bg2:#111111;
+
+    --card:#181818;
+
+    --white:#ffffff;
+
+    --text:#d6d6d6;
+
+    --border:rgba(255,255,255,.08);
+
+    --radius:22px;
+
+    --transition:.35s ease;
+
+    --shadow:0 30px 70px rgba(0,0,0,.45);
+
+    --container:1200px;
+
+}
+
+/*==============================
+        RESET
+==============================*/
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:"Poppins",sans-serif;
+
+background:var(--bg);
+
+color:var(--white);
+
+overflow-x:hidden;
+
+line-height:1.8;
+
+}
+
+img{
+
+width:100%;
+
+display:block;
+
+}
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+ul{
+
+list-style:none;
+
+}
+
+button{
+
+font-family:inherit;
+
+cursor:pointer;
+
+border:none;
+
+}
+
+/*==============================
+        SCROLLBAR
+==============================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#0d0d0d;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:var(--gold);
+
+border-radius:50px;
+
+}
+
+/*==============================
+        CONTAINER
+==============================*/
+
+.container{
+
+width:min(92%,var(--container));
+
+margin:auto;
+
+}
+
+/*==============================
+        TYPOGRAPHY
+==============================*/
+
+h1,
+h2{
+
+font-family:"Cormorant Garamond",serif;
+
+}
+
+h1{
+
+font-size:clamp(3.5rem,8vw,6rem);
+
+font-weight:700;
+
+line-height:1.05;
+
+}
+
+h2{
+
+font-size:clamp(2.4rem,5vw,4rem);
+
+margin-bottom:25px;
+
+}
+
+h3{
+
+font-size:1.3rem;
+
+margin-bottom:15px;
+
+}
+
+p{
+
+color:var(--text);
+
+}
+
+.section-tag{
+
+display:inline-block;
+
+margin-bottom:18px;
+
+color:var(--gold);
+
+letter-spacing:2px;
+
+font-size:.85rem;
+
+font-weight:600;
+
+}
+
+.section-title{
+
+text-align:center;
+
+margin-bottom:70px;
+
+}
+
+.section-title span{
+
+display:inline-block;
+
+margin-bottom:15px;
+
+color:var(--gold);
+
+letter-spacing:2px;
+
+font-size:.85rem;
+
+font-weight:600;
+
+}
+
+.section-title p{
+
+max-width:650px;
+
+margin:auto;
+
+}
+
+/*==============================
+        HEADER
+==============================*/
+
+.header{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+z-index:999;
+
+background:rgba(10,10,10,.45);
+
+backdrop-filter:blur(16px);
+
+border-bottom:1px solid rgba(255,255,255,.05);
+
+transition:.4s;
+
+}
+
+.nav{
+
+height:90px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+}
+
+.logo{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:2rem;
+
+font-weight:700;
+
+}
+
+.logo span{
+
+color:var(--gold);
+
+}
+
+nav ul{
+
+display:flex;
+
+gap:35px;
+
+}
+
+nav a{
+
+color:#ddd;
+
+font-size:.95rem;
+
+transition:var(--transition);
+
+position:relative;
+
+}
+
+nav a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-8px;
+
+width:0;
+
+height:2px;
+
+background:var(--gold);
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#fff;
+
+}
+
+nav a:hover::after{
+
+width:100%;
+
+}
+
+/*==============================
+        BUTTONS
+==============================*/
+
+.btn,
+.btn-outline{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:16px 36px;
+
+border-radius:999px;
+
+font-weight:600;
+
+transition:var(--transition);
+
+}
+
+.btn{
+
+background:var(--gold);
+
+color:#111;
+
+}
+
+.btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 15px 40px rgba(200,169,106,.35);
+
+}
+
+.btn-outline{
+
+border:1px solid var(--gold);
+
+color:var(--gold);
+
+}
+
+.btn-outline:hover{
+
+background:var(--gold);
+
+color:#111;
+
+}
+
+/*==============================
+        HERO
+==============================*/
+
+.hero{
+
+position:relative;
+
+min-height:100vh;
+
+display:flex;
+
+align-items:center;
+
+background:url("images/hero.jpg") center/cover no-repeat;
+
+}
+
+.overlay{
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+
+90deg,
+
+rgba(0,0,0,.82),
+
+rgba(0,0,0,.45)
+
+);
+
+}
+
+.hero-container{
+
+position:relative;
+
+z-index:2;
+
+}
+
+.hero-content{
+
+max-width:700px;
+
+}
+
+.subtitle{
+
+display:inline-block;
+
+margin-bottom:22px;
+
+padding:10px 22px;
+
+border-radius:50px;
+
+background:rgba(200,169,106,.12);
+
+color:var(--gold);
+
+font-size:.85rem;
+
+letter-spacing:2px;
+
+}
+
+.hero h1{
+
+margin-bottom:25px;
+
+}
+
+.hero h1 span{
+
+color:var(--gold);
+
+}
+
+.hero p{
+
+font-size:1.05rem;
+
+max-width:620px;
+
+margin-bottom:45px;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+gap:18px;
+
+}
+
+/*==============================
+        GLOBAL SECTION
+==============================*/
+
+section{
+
+padding:120px 0;
+
+}
+
+/*==================================================
+            ABOUT SECTION
+==================================================*/
+
+.about{
+
+    background:#0d0d0d;
+
+}
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:80px;
+
+    align-items:center;
+
+}
+
+.about-image{
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.about-image img{
+
+    transition:.6s;
+
+}
+
+.about-image:hover img{
+
+    transform:scale(1.06);
+
+}
+
+.about-content p{
+
+    margin-bottom:22px;
+
+    max-width:580px;
+
+}
+
+.about-features{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:22px;
+
+    margin-top:40px;
+
+}
+
+.about-features div{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:28px;
+
+    transition:var(--transition);
+
+}
+
+.about-features div:hover{
+
+    transform:translateY(-8px);
+
+    border-color:var(--gold);
+
+}
+
+.about-features h3{
+
+    color:var(--gold);
+
+    margin-bottom:10px;
+
+}
+
+.about-features p{
+
+    font-size:.95rem;
+
+    margin:0;
+
+}
+
+/*==================================================
+            FEATURED DISHES
+==================================================*/
+
+.menu{
+
+    background:var(--bg);
+
+}
+
+.dish-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+
+}
+
+.dish-card{
+
+    background:var(--card);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+    transition:var(--transition);
+
+}
+
+.dish-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:var(--gold);
+
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+
+}
+
+.dish-card img{
+
+    height:280px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.dish-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.dish-card h3{
+
+    padding:28px 28px 10px;
+
+    color:#fff;
+
+}
+
+.dish-card p{
+
+    padding:0 28px;
+
+    min-height:90px;
+
+}
+
+.dish-card span{
+
+    display:inline-block;
+
+    margin:25px 28px 30px;
+
+    color:var(--gold);
+
+    font-weight:700;
+
+    font-size:1.2rem;
+
+}
+
+/*==================================================
+                CHEF
+==================================================*/
+
+.chef{
+
+    background:#0d0d0d;
+
+}
+
+.chef-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:90px;
+
+    align-items:center;
+
+}
+
+.chef-image{
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.chef-image img{
+
+    transition:.6s;
+
+}
+
+.chef-image:hover img{
+
+    transform:scale(1.05);
+
+}
+
+.chef-content p{
+
+    margin-bottom:30px;
+
+}
+
+.chef-list{
+
+    margin-bottom:35px;
+
+}
+
+.chef-list li{
+
+    color:#ddd;
+
+    margin-bottom:18px;
+
+    padding-left:10px;
+
+    font-size:1rem;
+
+}
+
+/*==================================================
+            SMALL PREMIUM EFFECTS
+==================================================*/
+
+.about-image,
+.dish-card,
+.chef-image{
+
+    position:relative;
+
+}
+
+.about-image::before,
+.dish-card::before,
+.chef-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    background:linear-gradient(
+
+        to top,
+
+        rgba(0,0,0,.18),
+
+        transparent
+
+    );
+
+    pointer-events:none;
+
+}
+
+.dish-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-60px;
+
+    right:-60px;
+
+    width:140px;
+
+    height:140px;
+
+    background:rgba(200,169,106,.08);
+
+    border-radius:50%;
+
+    filter:blur(45px);
+
+}
+
+/*==================================================
+                GALLERY
+==================================================*/
+
+.gallery{
+
+    background:var(--bg);
+
+}
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:22px;
+
+}
+
+.gallery-grid img{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:.45s;
+
+    box-shadow:var(--shadow);
+
+}
+
+.gallery-grid img:hover{
+
+    transform:scale(1.05);
+
+    filter:brightness(1.08);
+
+}
+
+/*==================================================
+                TESTIMONIALS
+==================================================*/
+
+.testimonials{
+
+    background:#0d0d0d;
+
+}
+
+.testimonial-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.testimonial-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    padding:40px;
+
+    border-radius:22px;
+
+    transition:.35s;
+
+}
+
+.testimonial-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--gold);
+
+}
+
+.testimonial-card p{
+
+    font-style:italic;
+
+    margin-bottom:25px;
+
+}
+
+.testimonial-card h4{
+
+    color:var(--gold);
+
+}
+
+/*==================================================
+            RESERVATION CTA
+==================================================*/
+
+.reservation{
+
+    background:linear-gradient(
+        rgba(0,0,0,.72),
+        rgba(0,0,0,.72)
+    ),
+    url("images/hero.jpg") center/cover;
+
+}
+
+.reservation-box{
+
+    text-align:center;
+
+    max-width:800px;
+
+}
+
+.reservation h2{
+
+    margin-bottom:20px;
+
+}
+
+.reservation p{
+
+    max-width:620px;
+
+    margin:0 auto 35px;
+
+}
+
+/*==================================================
+                CONTACT
+==================================================*/
+
+.contact{
+
+    background:var(--bg);
+
+}
+
+.contact-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+}
+
+.contact-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+
+    padding:18px;
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    color:#fff;
+
+    font-family:inherit;
+
+    transition:.3s;
+
+}
+
+.contact-form textarea{
+
+    resize:none;
+
+    height:180px;
+
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+
+    outline:none;
+
+    border-color:var(--gold);
+
+}
+
+.contact-form button{
+
+    width:220px;
+
+}
+
+/*==================================================
+                FOOTER
+==================================================*/
+
+footer{
+
+    background:#050505;
+
+    border-top:1px solid rgba(255,255,255,.05);
+
+    padding:70px 0 30px;
+
+}
+
+.footer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.footer h2{
+
+    margin-bottom:15px;
+
+}
+
+.footer h2 span{
+
+    color:var(--gold);
+
+}
+
+.footer-links{
+
+    display:flex;
+
+    gap:30px;
+
+    margin:30px 0;
+
+}
+
+.footer-links a{
+
+    color:#ddd;
+
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    color:var(--gold);
+
+}
+
+/*==================================================
+                ANIMATIONS
+==================================================*/
+
+.hero-content{
+
+    animation:fadeUp 1s ease;
+
+}
+
+.about-grid,
+.chef-grid,
+.dish-card,
+.gallery-grid img,
+.testimonial-card{
+
+    animation:fadeUp .9s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================================
+                RESPONSIVE
+==================================================*/
+
+@media(max-width:1100px){
+
+.about-grid,
+.chef-grid,
+.contact-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.dish-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.gallery-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.testimonial-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+nav{
+
+display:none;
+
+}
+
+.hero{
+
+text-align:center;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+}
+
+.hero h1{
+
+font-size:3rem;
+
+}
+
+.dish-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.gallery-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.about-features{
+
+grid-template-columns:1fr;
+
+}
+
+.contact-form button{
+
+width:100%;
+
+}
+
+section{
+
+padding:90px 0;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.container{
+
+width:94%;
+
+}
+
+.hero h1{
+
+font-size:2.5rem;
+
+}
+
+.btn,
+.btn-outline{
+
+width:100%;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+.footer-links{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+}
+
+.btn,
+.btn-outline{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.ripple{
+
+position:absolute;
+
+width:15px;
+
+height:15px;
+
+background:rgba(255,255,255,.45);
+
+border-radius:50%;
+
+transform:translate(-50%,-50%);
+
+animation:ripple .6s linear;
+
+pointer-events:none;
+
+}
+
+@keyframes ripple{
+
+from{
+
+opacity:1;
+
+transform:translate(-50%,-50%) scale(0);
+
+}
+
+to{
+
+opacity:0;
+
+transform:translate(-50%,-50%) scale(18);
+
+}
+
+}
+
+nav a.active{
+
+color:var(--gold);
+
+}
+
+nav a.active::after{
+
+width:100%;
+
+}
